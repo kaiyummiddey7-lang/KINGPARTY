@@ -162,6 +162,74 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     body { font-family: 'Alata', 'Noto Sans Bengali', sans-serif; }
   </style>
+
+<style id="king-premium-theme">
+body {
+  background: radial-gradient(ellipse at top, #38205f 0%, #170d2b 48%, #10091e 100%) !important;
+  color: #fff8e7 !important;
+}
+header.sticky {
+  background: linear-gradient(120deg, #25103f, #482078, #24103d) !important;
+  border-bottom: 1px solid #d4af37 !important;
+  box-shadow: 0 5px 24px #0005;
+}
+main { padding-bottom: 110px !important; }
+main section { color: #fff8e7; }
+main h2, main h3 { color: #f8e9bd !important; }
+.room-card {
+  background: linear-gradient(120deg, #302047, #21152f) !important;
+  border: 1px solid #8d6b2d !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 18px #0004;
+  color: #fff8e7 !important;
+}
+.room-card p, .room-card span { color: #e5d7b5 !important; }
+article {
+  background: linear-gradient(135deg, #51278a, #2a1748 65%, #171025) !important;
+  border: 1px solid #d4af37 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 28px #0006, inset 0 1px #ffffff20;
+}
+button#open-create-room-btn {
+  background: linear-gradient(135deg, #f6dc85, #c99a2e) !important;
+  color: #241337 !important;
+  box-shadow: 0 5px 22px #d4af3755;
+  font-weight: 700;
+}
+nav[aria-label="Primary Navigation"] {
+  background: #1d1230 !important;
+  border-top: 1px solid #b58b37 !important;
+  box-shadow: 0 -5px 22px #0006;
+}
+nav[aria-label="Primary Navigation"] a,
+nav[aria-label="Primary Navigation"] button {
+  color: #d9c69a !important;
+}
+nav[aria-label="Primary Navigation"] a:first-child {
+  color: #f4d477 !important;
+}
+#featured-heading { color: #f5d77e !important; }
+#category-filter button, .filter-chip {
+  border-radius: 999px !important;
+}
+#category-filter button[aria-pressed="true"],
+.filter-chip[aria-pressed="true"] {
+  background: linear-gradient(120deg, #e8c45e, #b98a2e) !important;
+  color: #241337 !important;
+}
+#rooms-container { gap: 12px !important; }
+#create-room-modal > div, #notif-modal > div {
+  background: #241632 !important;
+  border: 1px solid #c9a34a !important;
+  color: #fff8e7 !important;
+}
+#new-room-title, #new-room-desc, #new-room-pass {
+  background: #38234d !important;
+  color: white !important;
+  border-color: #9b7938 !important;
+}
+</style>
+
 </head>
 <body class="bg-light-background text-light-on-background font-body antialiased">
   <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
