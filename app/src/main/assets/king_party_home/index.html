@@ -639,12 +639,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      // Secondary nav previews
-      ['nav-games-btn', 'nav-family-btn', 'nav-profile-btn', 'profile-btn'].forEach(function (id) {
+      // Secondary navigation
+      var destinations = {
+        'nav-games-btn': '../king_party_games_family_hub/index.html',
+        'nav-family-btn': '../king_party_create_family/index.html',
+        'nav-profile-btn': '../king_party_user_profile/index.html',
+        'profile-btn': '../king_party_user_profile/index.html'
+      };
+
+      Object.keys(destinations).forEach(function (id) {
         var el = document.getElementById(id);
         if (el) {
           el.addEventListener('click', function () {
-            showToast('Enter a Live Room or request the next screen set to open this tab');
+            window.location.href = destinations[id];
           });
         }
       });
