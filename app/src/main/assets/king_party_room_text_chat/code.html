@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KING PARTY — Room Text Chat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#D4AF37',
+        'gold-soft': '#FEF3C7',
+        'gold-deep': '#78350F',
+        'live-pulse': '#DC2626',
+        'online-green': '#16A34A',
+        'light-primary': '#340075',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4C1D95',
+        'light-on-primary-container': '#EBDCFF',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#3C006A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A009C',
+        'light-on-tertiary-container': '#F0DBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1E1929',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#E0D6ED',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F4EAFF',
+        'light-surface-container-high': '#EEE4FC',
+        'light-surface-container-highest': '#E8DEF6',
+        'light-on-surface': '#1E1929',
+        'light-surface-variant': '#E8DFF1',
+        'light-on-surface-variant': '#4A4452',
+        'light-outline': '#7B7483',
+        'light-outline-variant': '#CCC3D4',
+        'light-inverse-surface': '#332E3F',
+        'light-inverse-on-surface': '#F6EDFF',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F0689',
+        'dark-primary-container': '#4C1D95',
+        'dark-on-primary-container': '#EBDCFF',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#DDB8FF',
+        'dark-on-tertiary': '#490080',
+        'dark-tertiary-container': '#5A009C',
+        'dark-on-tertiary-container': '#F0DBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161121',
+        'dark-on-background': '#E8DEF6',
+        'dark-surface': '#161121',
+        'dark-surface-dim': '#161121',
+        'dark-surface-bright': '#3C3648',
+        'dark-surface-container-lowest': '#100B1B',
+        'dark-surface-container-low': '#1E1929',
+        'dark-surface-container': '#221D2E',
+        'dark-surface-container-high': '#2D2739',
+        'dark-surface-container-highest': '#383244',
+        'dark-on-surface': '#E8DEF6',
+        'dark-surface-variant': '#4A4452',
+        'dark-on-surface-variant': '#CCC3D4',
+        'dark-outline': '#958E9E',
+        'dark-outline-variant': '#4A4452',
+        'dark-inverse-surface': '#E8DEF6',
+        'dark-inverse-on-surface': '#332E3F',
+        'dark-inverse-primary': '#6F46B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: 'Alata', 'Noto Sans Bengali', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Room Header -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../live-audio-room/LiveAudioRoom.html" aria-label="Back to Live Audio Room" class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0 hover:bg-light-tertiary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Dhaka Midnight Adda</h1>
+          <p class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">
+            ID #KP-8421 • 142 online
+          </p>
+        </div>
+      </div>
+
+      <button id="header-members-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-gold text-light-on-background px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors duration-state-change hover:bg-gold-soft">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">group</span>
+        <span class="tabular-nums" data-design-text-token="label-sm">142</span>
+      </button>
+    </header>
+
+    <!-- View Switcher: Chat / Room Members -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-2 gap-gutter-sm">
+      <button id="tab-chat-btn" type="button" aria-pressed="true" class="rounded-full bg-light-primary text-light-on-primary py-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Room Chat</span>
+      </button>
+      <button id="tab-members-btn" type="button" aria-pressed="false" class="rounded-full bg-light-surface-container-high text-light-on-surface py-gutter-sm font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container-highest">
+        <span data-design-text-token="label-lg">Members (142)</span>
+      </button>
+    </div>
+
+    <!-- PANEL 1: Room Text Chat -->
+    <main id="panel-chat" class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Active Speakers Strip (Quick Members Preview) -->
+      <section aria-label="Active Speakers in Chat" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <img src="images/image_1.png" alt="Tariqul" class="w-8 h-8 rounded-full ring-2 ring-gold object-cover">
+            <img src="images/image_2.png" alt="Nadia" class="w-8 h-8 rounded-full ring-2 ring-light-primary object-cover">
+            <img src="images/image_3.png" alt="Rafiq" class="w-8 h-8 rounded-full ring-2 ring-light-outline-variant object-cover">
+            <img src="images/image_4.png" alt="Mim" class="w-8 h-8 rounded-full ring-2 ring-light-outline-variant object-cover">
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4 speakers on stage</span>
+        </div>
+        <button id="view-all-members-link" type="button" class="font-label text-label-sm text-light-primary hover:underline">
+          <span data-design-text-token="label-sm">View all</span>
+        </button>
+      </section>
+
+      <!-- Community Safety Notice -->
+      <div class="rounded-md bg-gold-soft text-gold-deep px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">shield</span>
+        <p class="font-body text-body-sm" data-design-text-token="body-sm">
+          Keep chat respectful. Tap the flag icon on any message to report or block.
+        </p>
+      </div>
+
+      <!-- Chat Message List -->
+      <section id="chat-messages" aria-label="Chat Messages" class="flex flex-col gap-gutter-md">
+
+        <!-- Message 1: Host -->
+        <article class="flex items-start gap-gutter-sm">
+          <img src="images/image_1.png" alt="Tariqul Islam" class="w-10 h-10 rounded-full ring-2 ring-gold object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-label-lg text-light-primary" data-design-text-token="label-lg">Tariqul Islam</span>
+                <span class="rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Owner</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11:38 PM</span>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                সবাইকে KING PARTY-তে স্বাগতম! আজকের গানের আসর ও কুইজে সবাই যোগ দিন। 👑🎵
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Message 2: Nadia -->
+        <article class="flex items-start gap-gutter-sm">
+          <img src="images/image_2.png" alt="Nadia Rahman" class="w-10 h-10 rounded-full ring-2 ring-light-primary object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nadia Rahman</span>
+                <span class="rounded-full bg-light-surface-container-high text-light-primary px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Seat 2</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11:40 PM</span>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start justify-between gap-gutter-sm">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                Hello everyone! Ready for the acoustic round tonight. 👏❤️
+              </p>
+              <button type="button" class="report-btn text-light-on-surface-variant hover:text-light-error shrink-0" aria-label="Report Nadia Rahman">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Message 3: Rafiq -->
+        <article class="flex items-start gap-gutter-sm">
+          <img src="images/image_3.png" alt="Rafiqul Islam" class="w-10 h-10 rounded-full ring-2 ring-light-outline-variant object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">Rafiqul Islam</span>
+                <span class="rounded-full bg-light-surface-container-high text-light-on-surface-variant px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Seat 3</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11:41 PM</span>
+            </div>
+            <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-start justify-between gap-gutter-sm">
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                কুইজ গেম কখন শুরু হবে? আমি ও মিম রেডি আছি! 🔥
+              </p>
+              <button type="button" class="report-btn text-light-on-surface-variant hover:text-light-error shrink-0" aria-label="Report Rafiqul Islam">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Message 4: Self (Outgoing) -->
+        <article class="flex items-start justify-end gap-gutter-sm">
+          <div class="flex-1 flex flex-col items-end gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">11:42 PM</span>
+              <span class="font-title text-label-lg text-light-primary" data-design-text-token="label-lg">You (Arif)</span>
+            </div>
+            <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md max-w-xs">
+              <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+                দারুণ! আমি Seat 5-এ আসছি, একসাথে শুরু করি। 🙌
+              </p>
+            </div>
+          </div>
+          <img src="images/image_1.png" alt="You" class="w-10 h-10 rounded-full ring-2 ring-gold object-cover shrink-0">
+        </article>
+
+      </section>
+    </main>
+
+    <!-- PANEL 2: Room Members List -->
+    <section id="panel-members" hidden aria-label="Room Members List" class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Room Members</h2>
+        <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">142 online</span>
+      </div>
+
+      <!-- Search Members -->
+      <div class="flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-sm focus-within:ring-2 focus-within:ring-gold">
+        <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">search</span>
+        <input id="member-search-input" type="search" placeholder="Search room members..." class="w-full bg-transparent border-0 p-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+      </div>
+
+      <!-- Members List -->
+      <ul id="members-list" class="flex flex-col gap-gutter-sm">
+        <li class="member-row rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <img src="images/image_1.png" alt="Tariqul Islam" class="w-11 h-11 rounded-full ring-2 ring-gold object-cover shrink-0">
+            <div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tariqul Islam</span>
+                <span class="rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-label text-label-sm">Owner</span>
+              </div>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ID: KP-1001 • Seat 1</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-light-primary" aria-label="Speaking">mic</span>
+        </li>
+
+        <li class="member-row rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <img src="images/image_2.png" alt="Nadia Rahman" class="w-11 h-11 rounded-full ring-2 ring-light-primary object-cover shrink-0">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nadia Rahman</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ID: KP-2481 • Seat 2</p>
+            </div>
+          </div>
+          <button type="button" class="add-friend-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Add</button>
+        </li>
+
+        <li class="member-row rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <img src="images/image_3.png" alt="Rafiqul Islam" class="w-11 h-11 rounded-full ring-2 ring-light-outline-variant object-cover shrink-0">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rafiqul Islam</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ID: KP-3912 • Seat 3</p>
+            </div>
+          </div>
+          <button type="button" class="add-friend-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Add</button>
+        </li>
+
+        <li class="member-row rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <img src="images/image_4.png" alt="Mim Akter" class="w-11 h-11 rounded-full ring-2 ring-light-outline-variant object-cover shrink-0">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Mim Akter</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ID: KP-5520 • Seat 4</p>
+            </div>
+          </div>
+          <button type="button" class="add-friend-btn rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm">Friends</button>
+        </li>
+
+        <li class="member-row rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <img src="images/image_1.png" alt="Tanvir Ahmed" class="w-11 h-11 rounded-full ring-2 ring-light-outline-variant object-cover shrink-0">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Tanvir Ahmed</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ID: KP-9042 • Listener</p>
+            </div>
+          </div>
+          <button type="button" class="add-friend-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Add</button>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bottom Message Input Bar + Emoji Tray -->
+    <footer id="chat-composer" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm flex flex-col gap-gutter-xs">
+      <!-- Quick Emoji Bar -->
+      <div id="emoji-tray" hidden class="flex items-center justify-between gap-gutter-xs pb-gutter-xs">
+        <button type="button" class="emoji-pick rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs text-title-md" data-emoji="👑">👑</button>
+        <button type="button" class="emoji-pick rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs text-title-md" data-emoji="👏">👏</button>
+        <button type="button" class="emoji-pick rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs text-title-md" data-emoji="❤️">❤️</button>
+        <button type="button" class="emoji-pick rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs text-title-md" data-emoji="🎵">🎵</button>
+        <button type="button" class="emoji-pick rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs text-title-md" data-emoji="🔥">🔥</button>
+        <button type="button" class="emoji-pick rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs text-title-md" data-emoji="😂">😂</button>
+        <button type="button" class="emoji-pick rounded-full bg-light-surface-container px-gutter-sm py-gutter-xs text-title-md" data-emoji="🙌">🙌</button>
+      </div>
+
+      <form id="room-chat-form" class="flex items-center gap-gutter-sm">
+        <button id="emoji-toggle-btn" type="button" aria-label="Toggle Emoji Picker" class="w-10 h-10 rounded-full bg-light-surface-container-high text-light-primary flex items-center justify-center shrink-0 hover:bg-light-surface-container-highest">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sentiment_satisfied</span>
+        </button>
+
+        <input id="chat-message-input" type="text" aria-label="Write a room message" placeholder="Message Dhaka Midnight Adda..." class="flex-1 rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-lg py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-gold">
+
+        <button id="send-message-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" aria-label="Send message" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-primary-container active:scale-95 shrink-0">
+          <span data-design-text-token="label-lg">Send</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="chat-toast" hidden class="fixed top-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm">
+      <span id="chat-toast-text">Updated</span>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="e717df0fa524ea10===../../images/avatar_host_1.jpg">
+    (function () {
+      var tabChat = document.getElementById('tab-chat-btn');
+      var tabMembers = document.getElementById('tab-members-btn');
+      var panelChat = document.getElementById('panel-chat');
+      var panelMembers = document.getElementById('panel-members');
+      var composer = document.getElementById('chat-composer');
+
+      function showTab(mode) {
+        var isChat = mode === 'chat';
+        panelChat.hidden = !isChat;
+        panelMembers.hidden = isChat;
+        composer.hidden = !isChat;
+
+        tabChat.setAttribute('aria-pressed', String(isChat));
+        tabChat.classList.toggle('bg-light-primary', isChat);
+        tabChat.classList.toggle('text-light-on-primary', isChat);
+        tabChat.classList.toggle('bg-light-surface-container-high', !isChat);
+        tabChat.classList.toggle('text-light-on-surface', !isChat);
+
+        tabMembers.setAttribute('aria-pressed', String(!isChat));
+        tabMembers.classList.toggle('bg-light-primary', !isChat);
+        tabMembers.classList.toggle('text-light-on-primary', !isChat);
+        tabMembers.classList.toggle('bg-light-surface-container-high', isChat);
+        tabMembers.classList.toggle('text-light-on-surface', isChat);
+      }
+
+      tabChat.addEventListener('click', function () { showTab('chat'); });
+      tabMembers.addEventListener('click', function () { showTab('members'); });
+      document.getElementById('header-members-btn').addEventListener('click', function () {
+        showTab(panelMembers.hidden ? 'members' : 'chat');
+      });
+      document.getElementById('view-all-members-link').addEventListener('click', function () {
+        showTab('members');
+      });
+
+      function showToast(msg) {
+        var t = document.getElementById('chat-toast');
+        document.getElementById('chat-toast-text').textContent = msg;
+        t.hidden = false;
+        setTimeout(function () { t.hidden = true; }, 2200);
+      }
+
+      // Emoji Tray
+      var emojiTray = document.getElementById('emoji-tray');
+      var msgInput = document.getElementById('chat-message-input');
+      document.getElementById('emoji-toggle-btn').addEventListener('click', function () {
+        emojiTray.hidden = !emojiTray.hidden;
+      });
+      document.querySelectorAll('.emoji-pick').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          msgInput.value += btn.getAttribute('data-emoji');
+          msgInput.focus();
+        });
+      });
+
+      // Send Message
+      var chatList = document.getElementById('chat-messages');
+      document.getElementById('room-chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = msgInput.value.trim();
+        if (!text) return;
+        var now = new Date();
+        var timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        var article = document.createElement('article');
+        article.className = 'flex items-start justify-end gap-gutter-sm';
+        article.innerHTML =
+          '<div class="flex-1 flex flex-col items-end gap-gutter-xs">' +
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + timeStr + '</span>' +
+              '<span class="font-title text-label-lg text-light-primary">You (Arif)</span>' +
+            '</div>' +
+            '<div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md max-w-xs">' +
+              '<p class="font-body text-body-md text-pretty"></p>' +
+            '</div>' +
+          '</div>' +
+          '<img src="images/image_1.png" alt="You" class="w-10 h-10 rounded-full ring-2 ring-gold object-cover shrink-0">';
+        article.querySelector('p').textContent = text;
+        chatList.appendChild(article);
+        msgInput.value = '';
+        emojiTray.hidden = true;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      });
+
+      // Report Buttons
+      document.querySelectorAll('.report-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Report & Block options opened for moderation');
+        });
+      });
+
+      // Member Search
+      document.getElementById('member-search-input').addEventListener('input', function () {
+        var q = this.value.trim().toLowerCase();
+        document.querySelectorAll('.member-row').forEach(function (row) {
+          row.hidden = q && row.textContent.toLowerCase().indexOf(q) === -1;
+        });
+      });
+
+      // Add Friend Buttons
+      document.querySelectorAll('.add-friend-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.textContent === 'Add') {
+            btn.textContent = 'Sent';
+            btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+            btn.classList.add('bg-gold-soft', 'text-gold-deep');
+            showToast('Friend request sent');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

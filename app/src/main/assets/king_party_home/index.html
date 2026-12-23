@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KING PARTY — Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#D4AF37',
+        'gold-soft': '#FEF3C7',
+        'gold-deep': '#78350F',
+        'live-pulse': '#DC2626',
+        'online-green': '#16A34A',
+        'light-primary': '#340075',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4C1D95',
+        'light-on-primary-container': '#EBDCFF',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#3C006A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A009C',
+        'light-on-tertiary-container': '#F0DBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1E1929',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#E0D6ED',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F4EAFF',
+        'light-surface-container-high': '#EEE4FC',
+        'light-surface-container-highest': '#E8DEF6',
+        'light-on-surface': '#1E1929',
+        'light-surface-variant': '#E8DFF1',
+        'light-on-surface-variant': '#4A4452',
+        'light-outline': '#7B7483',
+        'light-outline-variant': '#CCC3D4',
+        'light-inverse-surface': '#332E3F',
+        'light-inverse-on-surface': '#F6EDFF',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F0689',
+        'dark-primary-container': '#4C1D95',
+        'dark-on-primary-container': '#EBDCFF',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#DDB8FF',
+        'dark-on-tertiary': '#490080',
+        'dark-tertiary-container': '#5A009C',
+        'dark-on-tertiary-container': '#F0DBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161121',
+        'dark-on-background': '#E8DEF6',
+        'dark-surface': '#161121',
+        'dark-surface-dim': '#161121',
+        'dark-surface-bright': '#3C3648',
+        'dark-surface-container-lowest': '#100B1B',
+        'dark-surface-container-low': '#1E1929',
+        'dark-surface-container': '#221D2E',
+        'dark-surface-container-high': '#2D2739',
+        'dark-surface-container-highest': '#383244',
+        'dark-on-surface': '#E8DEF6',
+        'dark-surface-variant': '#4A4452',
+        'dark-on-surface-variant': '#CCC3D4',
+        'dark-outline': '#958E9E',
+        'dark-outline-variant': '#4A4452',
+        'dark-inverse-surface': '#E8DEF6',
+        'dark-inverse-on-surface': '#332E3F',
+        'dark-inverse-primary': '#6F46B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: 'Alata', 'Noto Sans Bengali', sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-gold text-light-on-background flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-primary leading-none" data-design-text-token="title-lg">KING PARTY</h1>
+          <p class="font-body text-body-sm text-light-on-primary-container" id="brand-subtitle" data-design-text-token="body-sm">Royal Voice Lounge</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Language Toggle -->
+        <button id="lang-toggle-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-gold-soft text-gold-deep px-gutter-md py-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">translate</span>
+          <span id="lang-label" data-design-text-token="label-sm">EN / বাংলা</span>
+        </button>
+
+        <!-- Notification Center Button -->
+        <button id="notif-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notification Center" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span id="notif-dot" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-gold ring-2 ring-light-primary" aria-hidden="true"></span>
+        </button>
+
+        <!-- User Profile Avatar -->
+        <button id="profile-btn" type="button" aria-label="User Profile" class="w-9 h-9 rounded-full ring-2 ring-gold overflow-hidden bg-light-surface-container-high flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+          <img src="images/image_1.png" alt="Arif Hasan" class="w-full h-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-section">
+
+      <!-- Search Rooms -->
+      <section aria-label="Search Rooms">
+        <form id="room-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="w-full flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-sm focus-within:ring-2 focus-within:ring-gold">
+          <input id="room-search-input" type="search" aria-label="Search rooms or hosts" placeholder="Search rooms, hosts, or ID..." class="w-full bg-transparent border-0 p-0 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="inline-flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Friends Online Strip -->
+      <section aria-labelledby="friends-online-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="friends-online-heading" class="font-headline text-title-lg text-light-on-surface" data-i18n="friendsOnline" data-design-text-token="title-lg">Friends Online</h2>
+          <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">4 active</span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <a href="../king_party_live_audio_room/index.html?room=dhaka-adda" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="relative w-12 h-12 rounded-full ring-2 ring-gold overflow-hidden">
+              <img src="images/image_2.png" alt="Nadia" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online-green ring-2 ring-light-surface" aria-hidden="true"></span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface text-center" data-design-text-token="body-sm">Nadia</span>
+          </a>
+
+          <a href="../king_party_live_audio_room/index.html?room=sylhet-music" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="relative w-12 h-12 rounded-full ring-2 ring-gold overflow-hidden">
+              <img src="images/image_3.png" alt="Rafiq" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online-green ring-2 ring-light-surface" aria-hidden="true"></span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface text-center" data-design-text-token="body-sm">Rafiq</span>
+          </a>
+
+          <a href="../king_party_live_audio_room/index.html?room=ludo-club" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="relative w-12 h-12 rounded-full ring-2 ring-light-outline-variant overflow-hidden">
+              <img src="images/image_4.png" alt="Mim" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online-green ring-2 ring-light-surface" aria-hidden="true"></span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface text-center" data-design-text-token="body-sm">Mim</span>
+          </a>
+
+          <a href="../king_party_live_audio_room/index.html?room=quiz-night" class="flex flex-col items-center gap-gutter-xs p-gutter-xs rounded-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="relative w-12 h-12 rounded-full ring-2 ring-light-outline-variant overflow-hidden">
+              <img src="images/image_1.png" alt="Tanvir" class="w-full h-full object-cover">
+              <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-online-green ring-2 ring-light-surface" aria-hidden="true"></span>
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface text-center" data-design-text-token="body-sm">Tanvir</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Live Room -->
+      <section aria-labelledby="featured-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="featured-heading" class="font-headline text-title-lg text-light-on-surface" data-i18n="featuredLive" data-design-text-token="title-lg">Featured Live Room</h2>
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">graphic_eq</span>
+            LIVE
+          </span>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md border border-light-primary-container">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-full ring-2 ring-gold overflow-hidden shrink-0">
+                <img src="images/image_1.png" alt="Tariqul Islam" class="w-full h-full object-cover">
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-md text-light-on-primary text-balance" data-design-text-token="headline-md">Dhaka Midnight Adda</h3>
+                <p class="font-body text-body-sm text-light-on-primary-container" data-design-text-token="body-sm">Host: Tariqul Islam • বাংলা + EN</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-gold text-light-on-background px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums shrink-0" data-design-text-token="mono-sm">
+              142
+            </span>
+          </header>
+
+          <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+            Acoustic guitar, Bengali poetry, and open-mic storytelling with 8 live speaker seats.
+          </p>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-light-on-primary-container font-mono text-mono-sm tabular-nums">
+              <span class="material-symbols-outlined text-body-md text-gold" aria-hidden="true">mic</span>
+              <span data-design-text-token="mono-sm">6 / 8 Seats</span>
+            </div>
+            <a href="../king_party_live_audio_room/index.html?room=dhaka-adda" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-gold text-light-on-background px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-gold-soft">
+              <span data-design-text-token="label-lg" data-i18n="joinParty">Join Party</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Category Filter Chips -->
+      <section aria-label="Room Categories" class="flex flex-wrap items-center gap-gutter-sm">
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-chip rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" data-i18n="tabAll">All Rooms</span>
+        </button>
+        <button type="button" data-filter="popular" aria-pressed="false" class="filter-chip rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-highest">
+          <span data-design-text-token="label-sm" data-i18n="tabPopular">Popular</span>
+        </button>
+        <button type="button" data-filter="new" aria-pressed="false" class="filter-chip rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-highest">
+          <span data-design-text-token="label-sm" data-i18n="tabNew">New</span>
+        </button>
+        <button type="button" data-filter="recommended" aria-pressed="false" class="filter-chip rounded-full bg-light-surface-container-high text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-highest">
+          <span data-design-text-token="label-sm" data-i18n="tabRecommended">Recommended</span>
+        </button>
+      </section>
+
+      <!-- Rooms Feed (Popular, New, Recommended) -->
+      <section aria-labelledby="rooms-list-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="rooms-list-heading" class="font-headline text-title-lg text-light-on-surface" data-i18n="liveRooms" data-design-text-token="title-lg">Popular &amp; Recommended</h2>
+          <span id="room-count-badge" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 rooms</span>
+        </div>
+
+        <div id="rooms-container" class="grid grid-cols-1 gap-gutter-md">
+          <!-- Room Card 1: Popular -->
+          <a href="../king_party_live_audio_room/index.html?room=sylhet-music" data-category="popular" data-search="sylhet acoustic lounge nadia rahman bengali music" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="room-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-gutter-md">
+              <img src="images/image_2.png" alt="Nadia Rahman" class="w-12 h-12 rounded-full ring-2 ring-gold object-cover shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sylhet Acoustic Lounge</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nadia Rahman • Popular</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">89 live</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5/8 seats</span>
+            </div>
+          </a>
+
+          <!-- Room Card 2: Recommended (Games) -->
+          <a href="../king_party_live_audio_room/index.html?room=ludo-club" data-category="recommended" data-search="royal ludo voice table rafiqul games" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="room-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-gutter-md">
+              <img src="images/image_3.png" alt="Rafiqul Islam" class="w-12 h-12 rounded-full ring-2 ring-light-primary object-cover shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Royal Ludo &amp; Voice</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Rafiqul • Recommended</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="rounded-full bg-light-surface-container-high text-light-primary px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">64 live</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4/8 seats</span>
+            </div>
+          </a>
+
+          <!-- Room Card 3: New (Password Protected) -->
+          <a href="../king_party_live_audio_room/index.html?room=family-adda&amp;locked=1" data-category="new" data-search="chittagong family adda mim akter password" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="room-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-gutter-md">
+              <img src="images/image_4.png" alt="Mim Akter" class="w-12 h-12 rounded-full ring-2 ring-light-outline-variant object-cover shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chittagong Family Adda</h3>
+                  <span class="material-symbols-outlined text-body-md text-light-secondary" aria-label="Password Protected">lock</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Mim Akter • New Room</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="rounded-full bg-light-surface-container-high text-light-primary px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">31 live</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3/8 seats</span>
+            </div>
+          </a>
+
+          <!-- Room Card 4: Popular / Quiz -->
+          <a href="../king_party_live_audio_room/index.html?room=quiz-night" data-category="popular recommended" data-search="bengali quiz challenge tanvir games" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="room-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-gutter-md">
+              <img src="images/image_1.png" alt="Tanvir Ahmed" class="w-12 h-12 rounded-full ring-2 ring-gold object-cover shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Bengali Quiz Challenge</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tanvir Ahmed • Popular</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">54 live</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">7/8 seats</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Create Room Button -->
+    <div class="fixed bottom-20 right-4 z-30 max-w-md">
+      <button id="open-create-room-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg ring-2 ring-gold transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-95">
+        <span class="material-symbols-outlined text-title-md text-gold" aria-hidden="true">mic</span>
+        <span data-design-text-token="label-lg" data-i18n="createRoom">Create Room</span>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5">
+      <a href="../king_party_home/index.html" class="flex flex-col items-center gap-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navHome">Home</span>
+      </a>
+      <a href="../king_party_live_audio_room/index.html" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">graphic_eq</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navRooms">Rooms</span>
+      </a>
+      <button type="button" id="nav-games-btn" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_esports</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navGames">Games</span>
+      </button>
+      <button type="button" id="nav-family-btn" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">diversity_3</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navFamily">Family</span>
+      </button>
+      <button type="button" id="nav-profile-btn" class="flex flex-col items-center gap-gutter-xs text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm" data-i18n="navProfile">Profile</span>
+      </button>
+    </nav>
+
+    <!-- Create Room Modal -->
+    <div id="create-room-modal" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg border border-light-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Create Audio Room</h2>
+          <button type="button" id="close-create-modal" aria-label="Close Create Room" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form id="create-room-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-room-title" class="font-label text-label-sm text-light-on-surface-variant">Room Title (রুমের নাম)</label>
+            <input id="new-room-title" type="text" required placeholder="e.g. Dhaka Evening Music Party" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:ring-2 focus:ring-gold">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-room-desc" class="font-label text-label-sm text-light-on-surface-variant">Description</label>
+            <input id="new-room-desc" type="text" placeholder="Topic, language, or welcome note" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:ring-2 focus:ring-gold">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-room-pass" class="font-label text-label-sm text-light-on-surface-variant">Room Password (Optional)</label>
+            <input id="new-room-pass" type="password" placeholder="Leave blank for public room" class="rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:ring-2 focus:ring-gold">
+          </div>
+          <button type="submit" class="rounded-full bg-light-primary text-light-on-primary py-gutter-md font-label text-label-lg hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Launch Live Room (8 Seats)</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Notification Center Drawer -->
+    <div id="notif-modal" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md border border-light-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Notifications</h2>
+          <button type="button" id="close-notif-modal" aria-label="Close Notifications" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="rounded-md bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">Nadia Rahman invited you</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Sylhet Acoustic Lounge • 2m ago</p>
+            </div>
+            <a href="../king_party_live_audio_room/index.html?room=sylhet-music" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Join</a>
+          </li>
+          <li class="rounded-md bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">Friend Request: Tanvir Ahmed</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">ID: KP-9042 • 14m ago</p>
+            </div>
+            <button type="button" class="accept-req-btn rounded-full bg-gold text-light-on-background px-gutter-md py-gutter-xs font-label text-label-sm">Accept</button>
+          </li>
+          <li class="rounded-md bg-light-surface-container-low p-gutter-md">
+            <p class="font-title text-title-md text-light-on-surface">Family Invite: Bengal Royals</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Weekly voice party starts at 9:00 PM</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Quick Toast -->
+    <div id="home-toast" hidden class="fixed top-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm">
+      <span id="home-toast-text">Updated</span>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="e717df0fa524ea10===../../images/avatar_host_1.jpg">
+    (function () {
+      var lang = 'en';
+      var dict = {
+        en: {
+          friendsOnline: 'Friends Online',
+          featuredLive: 'Featured Live Room',
+          joinParty: 'Join Party',
+          tabAll: 'All Rooms',
+          tabPopular: 'Popular',
+          tabNew: 'New',
+          tabRecommended: 'Recommended',
+          liveRooms: 'Popular & Recommended',
+          createRoom: 'Create Room',
+          navHome: 'Home',
+          navRooms: 'Rooms',
+          navGames: 'Games',
+          navFamily: 'Family',
+          navProfile: 'Profile',
+          subtitle: 'Royal Voice Lounge'
+        },
+        bn: {
+          friendsOnline: 'অনলাইন বন্ধু',
+          featuredLive: 'বিশেষ লাইভ রুম',
+          joinParty: 'যোগ দিন',
+          tabAll: 'সব রুম',
+          tabPopular: 'জনপ্রিয়',
+          tabNew: 'নতুন',
+          tabRecommended: 'প্রস্তাবিত',
+          liveRooms: 'জনপ্রিয় ও প্রস্তাবিত রুম',
+          createRoom: 'রুম তৈরি করুন',
+          navHome: 'হোম',
+          navRooms: 'রুম',
+          navGames: 'গেমস',
+          navFamily: 'ফ্যামিলি',
+          navProfile: 'প্রোফাইল',
+          subtitle: 'রয়্যাল ভয়েস লাউঞ্জ'
+        }
+      };
+
+      function showToast(msg) {
+        var toast = document.getElementById('home-toast');
+        document.getElementById('home-toast-text').textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2200);
+      }
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', function () {
+        lang = lang === 'en' ? 'bn' : 'en';
+        var strings = dict[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (strings[key]) el.textContent = strings[key];
+        });
+        document.getElementById('brand-subtitle').textContent = strings.subtitle;
+        showToast(lang === 'bn' ? 'বাংলা ভাষা চালু হয়েছে' : 'Switched to English');
+      });
+
+      // Filter chips & Search
+      var activeFilter = 'all';
+      var searchInput = document.getElementById('room-search-input');
+      var cards = Array.from(document.querySelectorAll('.room-card'));
+
+      function applyFilters() {
+        var q = searchInput.value.trim().toLowerCase();
+        var visibleCount = 0;
+        cards.forEach(function (card) {
+          var cats = card.getAttribute('data-category') || '';
+          var text = (card.getAttribute('data-search') || '') + ' ' + card.textContent.toLowerCase();
+          var matchFilter = activeFilter === 'all' || cats.indexOf(activeFilter) !== -1;
+          var matchSearch = !q || text.indexOf(q) !== -1;
+          var show = matchFilter && matchSearch;
+          card.hidden = !show;
+          if (show) visibleCount++;
+        });
+        document.getElementById('room-count-badge').textContent = visibleCount + (visibleCount === 1 ? ' room' : ' rooms');
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.filter-chip').forEach(function (c) {
+            var isSelected = c === chip;
+            c.setAttribute('aria-pressed', String(isSelected));
+            c.classList.toggle('bg-light-primary', isSelected);
+            c.classList.toggle('text-light-on-primary', isSelected);
+            c.classList.toggle('bg-light-surface-container-high', !isSelected);
+            c.classList.toggle('text-light-on-surface', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      document.getElementById('room-search-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyFilters();
+      });
+
+      // Create Room Modal
+      var createModal = document.getElementById('create-room-modal');
+      document.getElementById('open-create-room-btn').addEventListener('click', function () {
+        createModal.hidden = false;
+      });
+      document.getElementById('close-create-modal').addEventListener('click', function () {
+        createModal.hidden = true;
+      });
+      document.getElementById('create-room-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('new-room-title').value.trim() || 'My Royal Party';
+        var desc = document.getElementById('new-room-desc').value.trim() || 'Open 8-seat voice party';
+        var pass = document.getElementById('new-room-pass').value.trim();
+        var roomsContainer = document.getElementById('rooms-container');
+        var newCard = document.createElement('a');
+        newCard.href = '../live-audio-room/LiveAudioRoom.html?custom=1';
+        newCard.setAttribute('data-category', 'new');
+        newCard.setAttribute('data-search', title.toLowerCase());
+        newCard.className = 'room-card rounded-md bg-light-surface-container-lowest border border-gold p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low';
+        newCard.innerHTML =
+          '<div class="flex items-center gap-gutter-md">' +
+            '<img src="images/image_1.png" alt="You" class="w-12 h-12 rounded-full ring-2 ring-gold object-cover shrink-0">' +
+            '<div class="flex flex-col gap-gutter-xs">' +
+              '<h3 class="font-title text-title-md text-light-on-surface">' + title + '</h3>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant">You • New Room' + (pass ? ' • Locked' : '') + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex flex-col items-end gap-gutter-xs shrink-0">' +
+            '<span class="rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums">1 live</span>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1/8 seats</span>' +
+          '</div>';
+        roomsContainer.prepend(newCard);
+        cards.unshift(newCard);
+        applyFilters();
+        createModal.hidden = true;
+        showToast('Room "' + title + '" created! Tap to enter.');
+      });
+
+      // Notification Modal
+      var notifModal = document.getElementById('notif-modal');
+      document.getElementById('notif-btn').addEventListener('click', function () {
+        notifModal.hidden = false;
+        document.getElementById('notif-dot').hidden = true;
+      });
+      document.getElementById('close-notif-modal').addEventListener('click', function () {
+        notifModal.hidden = true;
+      });
+      document.querySelectorAll('.accept-req-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.textContent = 'Friends';
+          btn.disabled = true;
+          showToast('Friend request accepted');
+        });
+      });
+
+      // Secondary nav previews
+      ['nav-games-btn', 'nav-family-btn', 'nav-profile-btn', 'profile-btn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', function () {
+            showToast('Enter a Live Room or request the next screen set to open this tab');
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

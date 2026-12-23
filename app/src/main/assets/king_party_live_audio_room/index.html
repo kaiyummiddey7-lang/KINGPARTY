@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KING PARTY — Live Audio Room</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#D4AF37',
+        'gold-soft': '#FEF3C7',
+        'gold-deep': '#78350F',
+        'live-pulse': '#DC2626',
+        'online-green': '#16A34A',
+        'light-primary': '#340075',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4C1D95',
+        'light-on-primary-container': '#EBDCFF',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#3C006A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A009C',
+        'light-on-tertiary-container': '#F0DBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1E1929',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#E0D6ED',
+        'light-surface-bright': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F4EAFF',
+        'light-surface-container-high': '#EEE4FC',
+        'light-surface-container-highest': '#E8DEF6',
+        'light-on-surface': '#1E1929',
+        'light-surface-variant': '#E8DFF1',
+        'light-on-surface-variant': '#4A4452',
+        'light-outline': '#7B7483',
+        'light-outline-variant': '#CCC3D4',
+        'light-inverse-surface': '#332E3F',
+        'light-inverse-on-surface': '#F6EDFF',
+        'light-inverse-primary': '#D3BBFF',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#3F0689',
+        'dark-primary-container': '#4C1D95',
+        'dark-on-primary-container': '#EBDCFF',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#DDB8FF',
+        'dark-on-tertiary': '#490080',
+        'dark-tertiary-container': '#5A009C',
+        'dark-on-tertiary-container': '#F0DBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161121',
+        'dark-on-background': '#E8DEF6',
+        'dark-surface': '#161121',
+        'dark-surface-dim': '#161121',
+        'dark-surface-bright': '#3C3648',
+        'dark-surface-container-lowest': '#100B1B',
+        'dark-surface-container-low': '#1E1929',
+        'dark-surface-container': '#221D2E',
+        'dark-surface-container-high': '#2D2739',
+        'dark-surface-container-highest': '#383244',
+        'dark-on-surface': '#E8DEF6',
+        'dark-surface-variant': '#4A4452',
+        'dark-on-surface-variant': '#CCC3D4',
+        'dark-outline': '#958E9E',
+        'dark-outline-variant': '#4A4452',
+        'dark-inverse-surface': '#E8DEF6',
+        'dark-inverse-on-surface': '#332E3F',
+        'dark-inverse-primary': '#6F46B9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    body { font-family: 'Alata', 'Noto Sans Bengali', sans-serif; }
+    @keyframes giftFloat {
+      0% { opacity: 0; transform: translateY(16px) scale(0.9); }
+      20% { opacity: 1; transform: translateY(0) scale(1); }
+      80% { opacity: 1; transform: translateY(-6px) scale(1); }
+      100% { opacity: 0; transform: translateY(-18px) scale(0.95); }
+    }
+    .gift-animate { animation: giftFloat 2.4s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Room Header -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../king_party_home/index.html" aria-label="Back to Home" class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0 hover:bg-light-tertiary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-gutter-xs">
+            <h1 id="room-title" class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Dhaka Midnight Adda</h1>
+            <span id="room-lock-icon" hidden class="material-symbols-outlined text-body-md text-gold" aria-label="Password Protected">lock</span>
+          </div>
+          <p class="font-mono text-mono-sm text-light-on-primary-container tabular-nums" data-design-text-token="mono-sm">
+            ID #KP-8421 • <span id="online-count">142</span> online
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <button id="host-controls-btn" type="button" aria-label="Host Controls" class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center hover:bg-light-tertiary-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+        </button>
+        <a href="../king_party_home/index.html" class="rounded-full bg-gold text-light-on-background px-gutter-md py-gutter-xs font-label text-label-sm">
+          <span data-design-text-token="label-sm">Leave</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Room Description & Welcome Banner -->
+    <div class="bg-light-primary-container text-light-on-primary-container px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <p id="room-desc" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
+        Music, poetry &amp; Bengali quiz trivia. Be kind &amp; respectful.
+      </p>
+      <span class="rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0" data-design-text-token="label-sm">8 Seats</span>
+    </div>
+
+    <!-- Animated Gift Stage Banner -->
+    <div id="gift-banner" hidden class="mx-page-margin mt-gutter-sm rounded-full bg-gold text-light-on-background px-gutter-lg py-gutter-xs flex items-center justify-center gap-gutter-sm gift-animate">
+      <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">card_giftcard</span>
+      <span id="gift-banner-text" class="font-label text-label-sm" data-design-text-token="label-sm">Arif sent a Royal Crown to Tariqul!</span>
+    </div>
+
+    <!-- 8 Speaker Seats Stage -->
+    <section aria-label="8 Speaker Seats" class="mx-page-margin mt-gutter-md rounded-xl bg-light-primary text-light-on-primary p-gutter-lg">
+      <div id="seats-grid" class="grid grid-cols-4 gap-gutter-md">
+        <!-- Seats rendered by script for live join/leave/mute/kick -->
+      </div>
+    </section>
+
+    <!-- Room Text Chat & Emoji Feed -->
+    <section aria-label="Room Chat" class="flex-1 mx-page-margin mt-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Room Chat</h2>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="quick-react rounded-full bg-light-surface-container-high px-gutter-sm py-gutter-xs text-body-sm" data-react="👏">👏</button>
+          <button type="button" class="quick-react rounded-full bg-light-surface-container-high px-gutter-sm py-gutter-xs text-body-sm" data-react="👑">👑</button>
+          <button type="button" class="quick-react rounded-full bg-light-surface-container-high px-gutter-sm py-gutter-xs text-body-sm" data-react="❤️">❤️</button>
+        </div>
+      </div>
+
+      <div id="chat-feed" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm min-h-48 max-h-64 overflow-y-auto">
+        <div class="rounded-md bg-gold-soft text-gold-deep px-gutter-md py-gutter-xs font-body text-body-sm">
+          Welcome to KING PARTY! Follow age-appropriate community rules.
+        </div>
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-surface">
+            <span class="font-title text-light-primary">Tariqul (Host):</span> সবাইকে স্বাগতম! আজকের আড্ডায় কে গান গাইবে?
+          </p>
+        </div>
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-surface">
+            <span class="font-title text-light-secondary">Nadia:</span> Raising hand for Seat 4!
+          </p>
+          <button type="button" class="report-msg-btn text-light-on-surface-variant hover:text-light-error" aria-label="Report or block user">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">flag</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Input Row -->
+      <form id="chat-form" class="flex items-center gap-gutter-sm">
+        <input id="chat-input" type="text" placeholder="Say something in Bengali or English..." class="flex-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-2 focus:ring-gold">
+        <button type="submit" aria-label="Send message" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Bottom Audio Control Dock -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <button id="mic-toggle-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface py-gutter-sm font-label text-label-sm">
+        <span id="mic-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">mic_off</span>
+        <span id="mic-label" data-design-text-token="label-sm">Muted</span>
+      </button>
+
+      <button id="raise-hand-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-high text-light-on-surface py-gutter-sm font-label text-label-sm">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">pan_tool</span>
+        <span id="hand-label" data-design-text-token="label-sm">Raise Hand</span>
+      </button>
+
+      <button id="open-gifts-btn" type="button" aria-label="Send Virtual Gift" class="w-11 h-11 rounded-full bg-gold text-light-on-background flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">card_giftcard</span>
+      </button>
+
+      <button id="open-games-btn" type="button" aria-label="Mini Games" class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_esports</span>
+      </button>
+    </footer>
+
+    <!-- Virtual Gifts Drawer -->
+    <div id="gifts-modal" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md border border-light-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Virtual Gifts</h2>
+          <button type="button" id="close-gifts-modal" aria-label="Close Gifts" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Celebrate hosts and speakers with animated gifts (no cash value).</p>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" class="gift-item-btn rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs hover:bg-gold-soft" data-gift="Royal Crown">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">workspace_premium</span>
+            <span class="font-label text-label-sm text-light-on-surface">Royal Crown</span>
+          </button>
+          <button type="button" class="gift-item-btn rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs hover:bg-gold-soft" data-gift="Golden Mic">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary" aria-hidden="true">mic</span>
+            <span class="font-label text-label-sm text-light-on-surface">Golden Mic</span>
+          </button>
+          <button type="button" class="gift-item-btn rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col items-center gap-gutter-xs hover:bg-gold-soft" data-gift="Rose Bouquet">
+            <span class="material-symbols-outlined text-headline-md text-light-error" aria-hidden="true">favorite</span>
+            <span class="font-label text-label-sm text-light-on-surface">Rose</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Games Launcher Drawer -->
+    <div id="games-modal" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md border border-light-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Room Mini Games</h2>
+          <button type="button" id="close-games-modal" aria-label="Close Games" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <button type="button" class="game-launch-btn rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between hover:bg-light-surface-container" data-game="Ludo Party">
+            <div class="text-left">
+              <p class="font-title text-title-md text-light-on-surface">Ludo Party (4 Players)</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Play friendly Ludo with room voice</p>
+            </div>
+            <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Play</span>
+          </button>
+          <button type="button" class="game-launch-btn rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between hover:bg-light-surface-container" data-game="Bengali Quiz">
+            <div class="text-left">
+              <p class="font-title text-title-md text-light-on-surface">Bengali &amp; English Quiz</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Live trivia round with room speakers</p>
+            </div>
+            <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Start</span>
+          </button>
+          <button type="button" class="game-launch-btn rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between hover:bg-light-surface-container" data-game="Word Chain">
+            <div class="text-left">
+              <p class="font-title text-title-md text-light-on-surface">Word Chain (শব্দ খেলা)</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Fast-paced multiplayer word game</p>
+            </div>
+            <span class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Start</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Host Controls & Safety Drawer -->
+    <div id="host-modal" hidden class="fixed inset-0 z-40 bg-light-inverse-surface/60 flex items-end justify-center p-page-margin">
+      <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md border border-light-outline-variant">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Host &amp; Safety Controls</h2>
+          <button type="button" id="close-host-modal" aria-label="Close Host Controls" class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" id="toggle-pass-btn" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface">Room Password Lock</span>
+            <span id="pass-status-badge" class="rounded-full bg-light-surface-container-high text-light-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Off</span>
+          </button>
+          <button type="button" id="mute-all-btn" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface">Mute All Speakers (Seats 2–8)</span>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">volume_off</span>
+          </button>
+          <button type="button" id="safety-report-btn" class="rounded-md bg-light-error-container text-light-on-error-container p-gutter-md flex items-center justify-between">
+            <span class="font-title text-title-md">Report Room / Safety Rules</span>
+            <span class="material-symbols-outlined" aria-hidden="true">shield</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room Toast -->
+    <div id="room-toast" hidden class="fixed top-20 left-1/2 -translate-x-1/2 z-50 rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-label text-label-sm">
+      <span id="room-toast-text">Updated</span>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="e717df0fa524ea10===../../images/avatar_host_1.jpg|||2841c968cfede30e===../../images/avatar_host_2.jpg|||c270bdc03308e295===../../images/avatar_host_3.jpg|||05dc35f0298148c9===../../images/avatar_host_4.jpg|||e717df0fa524ea10===../../images/avatar_host_1.jpg">
+    (function () {
+      var seats = [
+        { num: 1, name: 'Tariqul (Owner)', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCTLOEf88qmz0OmL-hVbRaa6067QJLh8HdruZSgLVWc9jaSwHm0W19Ag4VmEe-IshhmGyaFHQM1jFm8GC7obApZKJFTG5jjAGjONLxSiyl2z8GJHfhs5zvAhSZYt7uXgDvm9SUE9-AdPzAWVogiQ8X3fEBfF3LReHvA_6X-d73wye5ZDub3ygeyH20Bb9MQkXi-y9ctiXxIC6vJmtN8z8TC2bIZklFwInz26skxppSWJ4pLh4px72a4', occupied: true, owner: true, muted: false },
+        { num: 2, name: 'Nadia', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAczQYXRWoSDxXr-g6EHgtQx_UmA5l3otFfKVMkY-rwdsFAHjcOTFcH4jKNSWsSmajJLUhO04d2zMrtGjvMafXNEA_UMCKOoRU1NF3vUJdSaE6Va81MGA5S12_p9X_CEuZvT1Gjf5UY_M9OZgh9dKKe4vOqmOWlirRXqptbnBiNME0FSciyfNHkDSHMo7eeBsDJKitvx-_C_QLZ16aK9NtlbGH9gFMknqRQFkFa-QqRYTMMK1EcW76c', occupied: true, owner: false, muted: false },
+        { num: 3, name: 'Rafiq', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrA_SjUGI82SXWSf-YKfdZY25hBmrhnLHkIXJm3xuHz52NoDYXPMjKOfuLjB3I60x8dUbR1tozqpzS_MG0kg5vNM3dUVHpMkfGrknRHJNgye_xStD0xN-yC2JGoXR2MLFdBMKhf83eBcHmvi8P7WDA4_gl7pIFF6O9B8ith_UMYkvpnMVgFdsjv-5rmPdv3k1UQZtSTNDVC2tu2JggfAqer-vtn-ir5mnWZuUgu0XL7gmoWHc7mqMo2c', occupied: true, owner: false, muted: true },
+        { num: 4, name: 'Mim', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrDe8kK5egLG2mfhn0EuIeKu0a0LxNs_4hkSeJs7QQqqUHZsuztDhINw0AisDLKMTCdHMA2KZyUwcelECmY2UpCyDCMqVobtdZNBn21dCi4kq1iv4i7wbuq5-5cVpNyjvveAHNgpZuiFDJsgPQqwINXsptsEWnU-KS994jsQM0lNhyq4d3C1kRtpWYTG__7BrzV73CYBQdZ22tl9ij42L4kVxD8OVrpeorxJVn_-3b-mXQEORXgSyBc', occupied: true, owner: false, muted: false },
+        { num: 5, name: 'Open Seat', avatar: '', occupied: false, owner: false, muted: false },
+        { num: 6, name: 'Open Seat', avatar: '', occupied: false, owner: false, muted: false },
+        { num: 7, name: 'Open Seat', avatar: '', occupied: false, owner: false, muted: false },
+        { num: 8, name: 'Open Seat', avatar: '', occupied: false, owner: false, muted: false }
+      ];
+
+      var userSeat = null;
+      var userMuted = true;
+      var handRaised = false;
+      var roomLocked = false;
+
+      // Load custom room if launched from Create Room
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('custom') === '1') {
+          var saved = JSON.parse(sessionStorage.getItem('kp_custom_room') || '{}');
+          if (saved.title) document.getElementById('room-title').textContent = saved.title;
+          if (saved.desc) document.getElementById('room-desc').textContent = saved.desc;
+          if (saved.hasPass) {
+            roomLocked = true;
+            document.getElementById('room-lock-icon').hidden = false;
+            document.getElementById('pass-status-badge').textContent = 'On';
+          }
+        } else if (params.get('locked') === '1') {
+          roomLocked = true;
+          document.getElementById('room-lock-icon').hidden = false;
+          document.getElementById('pass-status-badge').textContent = 'On';
+        }
+      } catch (e) {}
+
+      function showToast(msg) {
+        var toast = document.getElementById('room-toast');
+        document.getElementById('room-toast-text').textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 2200);
+      }
+
+      function renderSeats() {
+        var grid = document.getElementById('seats-grid');
+        grid.innerHTML = '';
+        seats.forEach(function (seat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flex flex-col items-center gap-gutter-xs focus-visible:outline-none';
+          if (seat.occupied) {
+            var ringClass = seat.owner ? 'ring-2 ring-gold' : (seat.muted ? 'ring-2 ring-light-outline-variant' : 'ring-2 ring-light-on-primary-container');
+            btn.innerHTML =
+              '<div class="relative w-14 h-14 rounded-full ' + ringClass + ' overflow-hidden bg-light-primary-container flex items-center justify-center">' +
+                '<img src="' + seat.avatar + '" alt="' + seat.name + '" class="w-full h-full object-cover">' +
+                (seat.owner ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gold text-light-on-background flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">workspace_premium</span></span>' : '') +
+                (seat.muted ? '<span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">mic_off</span></span>' : '') +
+              '</div>' +
+              '<span class="font-body text-body-sm text-light-on-primary text-center">' + seat.name + '</span>';
+          } else {
+            btn.innerHTML =
+              '<div class="w-14 h-14 rounded-full border border-dashed border-light-on-primary-container bg-light-primary-container/60 flex items-center justify-center text-light-on-primary-container hover:bg-light-tertiary-container">' +
+                '<span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>' +
+              '</div>' +
+              '<span class="font-mono text-mono-sm text-light-on-primary-container text-center">Seat ' + seat.num + '</span>';
+          }
+
+          btn.addEventListener('click', function () {
+            if (seat.owner) {
+              showToast('Seat 1 is reserved for the Room Owner');
+              return;
+            }
+            if (!seat.occupied) {
+              if (userSeat !== null) {
+                seats[userSeat - 1].occupied = false;
+                seats[userSeat - 1].name = 'Open Seat';
+                seats[userSeat - 1].avatar = '';
+              }
+              seat.occupied = true;
+              seat.name = 'You';
+              seat.avatar = 'https://lh3.googleusercontent.com/aida/ALJJyrCTLOEf88qmz0OmL-hVbRaa6067QJLh8HdruZSgLVWc9jaSwHm0W19Ag4VmEe-IshhmGyaFHQM1jFm8GC7obApZKJFTG5jjAGjONLxSiyl2z8GJHfhs5zvAhSZYt7uXgDvm9SUE9-AdPzAWVogiQ8X3fEBfF3LReHvA_6X-d73wye5ZDub3ygeyH20Bb9MQkXi-y9ctiXxIC6vJmtN8z8TC2bIZklFwInz26skxppSWJ4pLh4px72a4';
+              seat.muted = userMuted;
+              userSeat = seat.num;
+              renderSeats();
+              showToast('Joined Speaker Seat ' + seat.num);
+            } else if (seat.num === userSeat) {
+              seat.occupied = false;
+              seat.name = 'Open Seat';
+              seat.avatar = '';
+              userSeat = null;
+              renderSeats();
+              showToast('Left speaker seat');
+            } else {
+              showToast(seat.name + ' is speaking on Seat ' + seat.num);
+            }
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      renderSeats();
+
+      // Mic toggle
+      document.getElementById('mic-toggle-btn').addEventListener('click', function () {
+        userMuted = !userMuted;
+        document.getElementById('mic-icon').textContent = userMuted ? 'mic_off' : 'mic';
+        document.getElementById('mic-label').textContent = userMuted ? 'Muted' : 'Mic On';
+        if (userSeat !== null) {
+          seats[userSeat - 1].muted = userMuted;
+          renderSeats();
+        }
+        showToast(userMuted ? 'Microphone muted' : 'Microphone live');
+      });
+
+      // Raise Hand
+      document.getElementById('raise-hand-btn').addEventListener('click', function () {
+        handRaised = !handRaised;
+        document.getElementById('hand-label').textContent = handRaised ? 'Hand Raised' : 'Raise Hand';
+        this.classList.toggle('bg-gold', handRaised);
+        this.classList.toggle('text-light-on-background', handRaised);
+        this.classList.toggle('bg-light-surface-container-high', !handRaised);
+        this.classList.toggle('text-light-on-surface', !handRaised);
+        showToast(handRaised ? 'Host notified of your raised hand' : 'Hand lowered');
+      });
+
+      // Chat & Emoji
+      var chatFeed = document.getElementById('chat-feed');
+      function appendChat(sender, text) {
+        var row = document.createElement('div');
+        row.className = 'flex items-start justify-between gap-gutter-sm';
+        row.innerHTML = '<p class="font-body text-body-sm text-light-on-surface"><span class="font-title text-light-primary">' + sender + ':</span> ' + text + '</p>';
+        chatFeed.appendChild(row);
+        chatFeed.scrollTop = chatFeed.scrollHeight;
+      }
+
+      document.getElementById('chat-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('chat-input');
+        var val = input.value.trim();
+        if (!val) return;
+        appendChat('You', val);
+        input.value = '';
+      });
+
+      document.querySelectorAll('.quick-react').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          appendChat('You', btn.getAttribute('data-react'));
+        });
+      });
+
+      document.querySelectorAll('.report-msg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showToast('Report & Block options opened for moderation');
+        });
+      });
+
+      // Modals (Gifts, Games, Host Controls)
+      var giftsModal = document.getElementById('gifts-modal');
+      var gamesModal = document.getElementById('games-modal');
+      var hostModal = document.getElementById('host-modal');
+
+      document.getElementById('open-gifts-btn').addEventListener('click', function () { giftsModal.hidden = false; });
+      document.getElementById('close-gifts-modal').addEventListener('click', function () { giftsModal.hidden = true; });
+      document.querySelectorAll('.gift-item-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var gift = btn.getAttribute('data-gift');
+          giftsModal.hidden = true;
+          var banner = document.getElementById('gift-banner');
+          document.getElementById('gift-banner-text').textContent = 'You sent a ' + gift + ' to the room!';
+          banner.hidden = false;
+          appendChat('Gift', 'You sent a ' + gift + '!');
+          setTimeout(function () { banner.hidden = true; }, 2500);
+        });
+      });
+
+      document.getElementById('open-games-btn').addEventListener('click', function () { gamesModal.hidden = false; });
+      document.getElementById('close-games-modal').addEventListener('click', function () { gamesModal.hidden = true; });
+      document.querySelectorAll('.game-launch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var game = btn.getAttribute('data-game');
+          gamesModal.hidden = true;
+          appendChat('Game', game + ' table started in this room!');
+          showToast(game + ' launched');
+        });
+      });
+
+      document.getElementById('host-controls-btn').addEventListener('click', function () { hostModal.hidden = false; });
+      document.getElementById('close-host-modal').addEventListener('click', function () { hostModal.hidden = true; });
+      document.getElementById('toggle-pass-btn').addEventListener('click', function () {
+        roomLocked = !roomLocked;
+        document.getElementById('room-lock-icon').hidden = !roomLocked;
+        document.getElementById('pass-status-badge').textContent = roomLocked ? 'On' : 'Off';
+        showToast(roomLocked ? 'Room password enabled' : 'Room is now public');
+      });
+      document.getElementById('mute-all-btn').addEventListener('click', function () {
+        seats.forEach(function (s) { if (!s.owner && s.occupied) s.muted = true; });
+        renderSeats();
+        hostModal.hidden = true;
+        showToast('Muted all member seats (2–8)');
+      });
+      document.getElementById('safety-report-btn').addEventListener('click', function () {
+        hostModal.hidden = true;
+        showToast('Safety report submitted to moderation');
+      });
+    })();
+  </script>
+
+
+</body></html>
