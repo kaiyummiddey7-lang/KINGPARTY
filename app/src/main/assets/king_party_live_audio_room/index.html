@@ -205,7 +205,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <p id="room-desc" class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">
         Music, poetry &amp; Bengali quiz trivia. Be kind &amp; respectful.
       </p>
-      <span class="rounded-full bg-gold-soft text-gold-deep px-gutter-sm py-gutter-xs font-label text-label-sm shrink-0" data-design-text-token="label-sm">8 Seats</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="room-size-8" class="rounded-full bg-gold text-black px-3 py-2 text-sm font-bold">8 Seats</button>
+        <button type="button" id="room-size-30" class="rounded-full border border-gold text-gold px-3 py-2 text-sm font-bold">30 Seats</button>
+      </div>
     </div>
 
     <!-- Animated Gift Stage Banner -->
@@ -216,7 +219,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- 8 Speaker Seats Stage -->
     <section aria-label="8 Speaker Seats" class="mx-page-margin mt-gutter-md rounded-xl bg-light-primary text-light-on-primary p-gutter-lg">
-      <div id="seats-grid" class="grid grid-cols-4 gap-gutter-md">
+      <div id="seats-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-3">
         <!-- Seats rendered by script for live join/leave/mute/kick -->
       </div>
     </section>
@@ -395,6 +398,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var userSeat = null;
       var userMuted = true;
+      var roomSeatLimit = 8;
+
+      function setRoomSize(size) {
+        if (userSeat !== null && userSeat > size) {
+          showToast('Leave your current seat before changing room size');
+          return;
+        }
+        roomSeatLimit = size;
+        while (seats.length < size) {
+          var n = seats.length + 1;
+          seats.push({ num: n, name: 'Open Seat', avatar: '', occupied: false, owner: false, muted: false });
+        }
+        seats = seats.slice(0, size);
+        document.getElementById('room-size-8').className =
+          size === 8 ? 'rounded-full bg-gold text-black px-3 py-2 text-sm font-bold' :
+          'rounded-full border border-gold text-gold px-3 py-2 text-sm font-bold';
+        document.getElementById('room-size-30').className =
+          size === 30 ? 'rounded-full bg-gold text-black px-3 py-2 text-sm font-bold' :
+          'rounded-full border border-gold text-gold px-3 py-2 text-sm font-bold';
+        var heading = document.querySelector('[aria-label="8 Speaker Seats"]');
+        if (heading) heading.setAttribute('aria-label', size + ' Speaker Seats');
+        var count = document.querySelector('[data-room-seat-count]');
+        if (count) count.textContent = size + ' Seats';
+        renderSeats();
+        showToast(size + ' Seat Room selected');
+      }
+
+      var userMuted = true;
       var handRaised = false;
       var roomLocked = false;
 
@@ -425,6 +456,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       var managerSeat = null;
+
+      document.getElementById('room-size-8').addEventListener('click', function () {
+        setRoomSize(8);
+      });
+      document.getElementById('room-size-30').addEventListener('click', function () {
+        setRoomSize(30);
+      });
 
       function renderSeats() {
         var grid = document.getElementById('seats-grid');
