@@ -357,6 +357,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-title text-title-md text-light-on-surface">Room Password Lock</span>
             <span id="pass-status-badge" class="rounded-full bg-light-surface-container-high text-light-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Off</span>
           </button>
+          <button type="button" id="assign-manager-btn" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface">Assign Manager</span>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">admin_panel_settings</span>
+          </button>
           <button type="button" id="mute-all-btn" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
             <span class="font-title text-title-md text-light-on-surface">Mute All Speakers (Seats 2–8)</span>
             <span class="material-symbols-outlined text-light-primary" aria-hidden="true">volume_off</span>
@@ -420,6 +424,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         setTimeout(function () { toast.hidden = true; }, 2200);
       }
 
+      var managerSeat = null;
+
       function renderSeats() {
         var grid = document.getElementById('seats-grid');
         grid.innerHTML = '';
@@ -433,6 +439,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               '<div class="relative w-14 h-14 rounded-full ' + ringClass + ' overflow-hidden bg-light-primary-container flex items-center justify-center">' +
                 '<img src="' + seat.avatar + '" alt="' + seat.name + '" class="w-full h-full object-cover">' +
                 (seat.owner ? '<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-gold text-light-on-background flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">workspace_premium</span></span>' : '') +
+                (managerSeat === seat.num ? '<span class="absolute -bottom-1 -right-1 rounded-full bg-gold text-light-on-background px-1 font-label text-[9px]">M</span>' : '') +
                 (seat.muted ? '<span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">mic_off</span></span>' : '') +
               '</div>' +
               '<span class="font-body text-body-sm text-light-on-primary text-center">' + seat.name + '</span>';
@@ -571,6 +578,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('pass-status-badge').textContent = roomLocked ? 'On' : 'Off';
         showToast(roomLocked ? 'Room password enabled' : 'Room is now public');
       });
+      document.getElementById('assign-manager-btn').addEventListener('click', function () {
+        var members = seats.filter(function (seat) { return seat.occupied && !seat.owner; });
+        if (!members.length) {
+          showToast('No occupied member seats available');
+          return;
+        }
+        var choices = members.map(function (seat) {
+          return seat.num + '. ' + seat.name;
+        }).join('\\n');
+        var choice = prompt('Enter the seat number to assign as Manager:\\n' + choices);
+        if (choice === null) return;
+        var selected = members.find(function (seat) { return String(seat.num) === choice.trim(); });
+        if (!selected) {
+          showToast('Invalid seat number');
+          return;
+        }
+        managerSeat = selected.num;
+        renderSeats();
+        hostModal.hidden = true;
+        showToast(selected.name + ' assigned as Manager');
+      });
+
       document.getElementById('mute-all-btn').addEventListener('click', function () {
         seats.forEach(function (s) { if (!s.owner && s.occupied) s.muted = true; });
         renderSeats();
